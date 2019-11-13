@@ -48,7 +48,7 @@ public:
         Post,
         Delete,
         Head,
-        Options,
+        Options
     };
 
     virtual Server& server() const = 0;
