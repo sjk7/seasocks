@@ -64,8 +64,6 @@
 
   2002-04-13 lpd Clarified derivation from RFC 1321; now handles byte order
     either statically or dynamically; added missing #include <string.h>
-#include <cstdint>
-using std::uintptr_t;
     in library.
   2002-03-11 lpd Corrected argument list for main(), and added int return
     type, in test program and T value program.
@@ -81,6 +79,9 @@ using std::uintptr_t;
 #include "md5/md5.h"
 
 #include <cstring>
+#include <cstdint>
+
+using std::uintptr_t;
 
 #undef BYTE_ORDER /* 1 = big-endian, -1 = little-endian, 0 = unknown */
 #ifdef ARCH_IS_BIG_ENDIAN
