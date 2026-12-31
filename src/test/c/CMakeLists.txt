@@ -1,3 +1,5 @@
+# The vendored Catch 2 is older than current glibc, where SIGSTKSZ is no longer a constant.
+add_definitions(-DCATCH_CONFIG_NO_POSIX_SIGNALS)
 add_library(Catch INTERFACE)
 target_include_directories(Catch INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/catch")
 

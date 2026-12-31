@@ -64,6 +64,8 @@
 
   2002-04-13 lpd Clarified derivation from RFC 1321; now handles byte order
     either statically or dynamically; added missing #include <string.h>
+#include <cstdint>
+using std::uintptr_t;
     in library.
   2002-03-11 lpd Corrected argument list for main(), and added int return
     type, in test program and T value program.
@@ -187,7 +189,7 @@ md5_process(md5_state_t* pms, const md5_byte_t* data /*[64]*/) {
          * On little-endian machines, we can process properly aligned
          * data without copying it.
          */
-            if (!((data - (const md5_byte_t*) 0) & 3)) {
+            if (!(reinterpret_cast<uintptr_t>(data) & 3)) {
                 /* data are properly aligned */
                 X = (const md5_word_t*) data;
             } else {

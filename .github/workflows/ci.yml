@@ -2,6 +2,9 @@ name: ci
 
 on: [push, pull_request, workflow_dispatch]
 
+env:
+  CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+
 jobs:
   build_linux:
     runs-on: ubuntu-24.04
@@ -33,7 +36,7 @@ jobs:
           fi
       - name: Build
         run: |
-          cmake . -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ${{ matrix.build_config.args }}
+          cmake . -Bbuild -DCMAKE_BUILD_TYPE=Release ${{ matrix.build_config.args }}
           cmake --build build -- -j${JOBS}
       - name: Test
         run: |
@@ -52,7 +55,7 @@ jobs:
           python-version: '3.x'
       - name: Build
         run: |
-            cmake . -Bbuild -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ${{ matrix.build_config.args }}
+            cmake . -Bbuild ${{ matrix.build_config.args }}
             cmake --build build --parallel --config ${{ matrix.build_config.config }}
       - name: Test
         run: |
